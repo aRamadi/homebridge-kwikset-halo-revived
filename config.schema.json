@@ -1,5 +1,5 @@
 {
-  "pluginAlias": "homebridge-kwikset-halo",
+  "pluginAlias": "KwiksetHaloRevived",
   "pluginType": "platform",
   "singular": true,
   "schema": {

@@ -1,12 +1,12 @@
 /**
  * This must match the name of your plugin as defined the package.json
  */
-export const PLUGIN_NAME = 'homebridge-kwikset-halo';
+export const PLUGIN_NAME = 'homebridge-kwikset-halo-revived';
 
 /**
  * This is the name of the platform that users will use to register the plugin in the Homebridge config.json
  */
-export const PLATFORM_NAME = 'homebridge-kwikset-halo';
+export const PLATFORM_NAME = 'KwiksetHaloRevived';
 
 export const COGNITO_USER_POOL_ID = 'us-east-1_6B3uo6uKN';
 export const COGNITO_USER_POOL_CLIENT = '5eu1cdkjp1itd1fi7b91m6g79s';

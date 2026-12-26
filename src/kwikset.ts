@@ -100,6 +100,7 @@ const logInWithStoredCreds = async (
 export const kwiksetLogin = async (config, log, api) => {
   log.debug('Running kwikset login');
 
+  // Same file name as the original plugin, so switching over keeps the saved login.
   const kwiksetSavePath = path.join(api.user.storagePath(), 'homebridge-kwikset-halo.json');
   log.debug(`Storage path: ${kwiksetSavePath}`);
 
