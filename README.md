@@ -2,7 +2,7 @@
 
 [![certified-by-homebridge](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/homebridge/plugins/latest/assets/badges/homebridge-kwikset-halo-revived.json&style=for-the-badge&logo=homebridge&logoColor=white)](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge)
 
-A Homebridge plugin that brings Kwikset Halo locks into HomeKit, with real-time updates.
+A Homebridge plugin that brings Kwikset and Weiser Halo locks into HomeKit, with real-time updates.
 Pull requests are welcome!
 
 ## About this fork
@@ -17,6 +17,12 @@ What's different from the original 0.3.3:
 - The Home app shows "Locked" only after the lock reports that it moved, and "No Response" when Kwikset can't be reached.
 - The plugin keeps trying when there is no internet at startup, and never removes a lock because of an empty answer from Kwikset.
 - Two-factor codes are not written to the log, and the saved login can only be read by Homebridge.
+
+## Weiser locks
+
+Weiser is Kwikset's brand in Canada, and Weiser Halo locks work with this plugin too. Use the email, password and home name from your Weiser app.
+
+If sign-in is refused, sign in to the Kwikset app once with the same email and password, then restart Homebridge.
 
 ## Installation
 
@@ -48,11 +54,11 @@ Remove the original plugin, then change `"platform": "homebridge-kwikset-halo"` 
 
 ### Required config:
 
-**`email`**: Email for your Kwikset Halo mobile app login
+**`email`**: Email for your Kwikset or Weiser app login
 
-**`password`**: Password for your Kwikset Halo mobile app login
+**`password`**: Password for your Kwikset or Weiser app login
 
-**`homeName`**: The name of your home (exactly as it appears) in your Kwikset mobile app
+**`homeName`**: The name of your home (exactly as it appears) in your Kwikset or Weiser app
 
 ### Optional config:
 
