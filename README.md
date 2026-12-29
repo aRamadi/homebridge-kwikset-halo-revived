@@ -1,4 +1,4 @@
-# Kwikset Halo Revived
+# Kwikset/Weiser Halo Revived
 
 [![certified-by-homebridge](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/homebridge/plugins/latest/assets/badges/homebridge-kwikset-halo-revived.json&style=for-the-badge&logo=homebridge&logoColor=white)](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge)
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1
+
+- The plugin is now shown as "Kwikset/Weiser Halo Revived". Settings and locks stay the same.
+- Explained that Weiser Halo locks work too.
+
 ## 1.1.0
 
 - Two-factor codes are no longer written to the log. The saved login file can only be read by the user Homebridge runs as.

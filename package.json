@@ -1,7 +1,7 @@
 {
-  "displayName": "Kwikset Halo Revived",
+  "displayName": "Kwikset/Weiser Halo Revived",
   "name": "homebridge-kwikset-halo-revived",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Homebridge plugin for Kwikset and Weiser Halo locks, with real-time updates. A maintained fork of homebridge-kwikset-halo.",
   "license": "Apache-2.0",
   "homepage": "https://github.com/aRamadi/homebridge-kwikset-halo-revived#readme",
