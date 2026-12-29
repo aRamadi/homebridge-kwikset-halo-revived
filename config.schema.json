@@ -5,12 +5,17 @@
   "schema": {
     "type": "object",
     "properties": {
+      "name": {
+        "title": "Name",
+        "type": "string",
+        "default": "Kwikset Halo",
+        "description": "The name of this plugin in the Homebridge log"
+      },
       "email": {
         "title": "Email",
         "description": "Email to your Kwikset account",
         "type": "string",
-        "required": true,
-        "placeholder": "john.doer@fastmail.com",
+        "placeholder": "name@example.com",
         "x-schema-form": {
           "type": "email"
         }
@@ -19,7 +24,6 @@
         "title": "Password",
         "description": "Password to your Kwikset account",
         "type": "string",
-        "required": true,
         "placeholder": "password",
         "x-schema-form": {
           "type": "password"
@@ -29,23 +33,27 @@
         "title": "Home name",
         "description": "The home name in the Kwikset app to control",
         "type": "string",
-        "required": true,
         "placeholder": "Home Sweet Home"
       },
       "mfaPort": {
         "title": "MFA Server Port",
         "description": "This is the port that the 2FA page runs on. You only need to change this if you have 2FA enabled on your account and already have something running on this port.",
-        "type": "number",
-        "required": false,
-        "default": 47279
+        "type": "integer",
+        "default": 47279,
+        "minimum": 1024,
+        "maximum": 65535
       },
       "realtimeUpdates": {
         "title": "Real-time updates",
         "description": "Get lock and unlock events instantly (including manual and keypad use) through the same live feed the Kwikset app uses. Polling every 30 seconds continues as a fallback.",
         "type": "boolean",
-        "required": false,
         "default": true
       }
-    }
+    },
+    "required": [
+      "email",
+      "password",
+      "homeName"
+    ]
   }
 }

@@ -15,7 +15,22 @@ export const COGNITO_AWS_REGION = 'us-east-1';
 export const API_HOST = 'ynk95r1v52.execute-api.us-east-1.amazonaws.com';
 export const API_USER_AGENT = 'KwiksetHaloHomebridge/0.0.1';
 
-export const UPDATE_ACTUAL_LOCK_STATE_INTERVAL = 1 * 30 * 1000;
+export const DEFAULT_MFA_PORT = 47279;
+
+export const POLL_INTERVAL = 30 * 1000;
+export const UNREACHABLE_AFTER = 2 * 60 * 1000;
+export const REQUEST_TIMEOUT = 15 * 1000;
+export const AUTH_TIMEOUT = 30 * 1000;
+export const TOKEN_REFRESH_INTERVAL = 10 * 60 * 1000;
+export const MIN_RETRY_DELAY = 30 * 1000;
+export const MAX_RETRY_DELAY = 10 * 60 * 1000;
+
+// HomeKit waits at most 9 seconds for a command
+export const COMMAND_TIMEOUT = 8 * 1000;
+// after a command, look at these times if the lock has moved, and give up at the last one
+export const CONFIRM_POLLS = [4 * 1000, 10 * 1000, 20 * 1000];
+export const CONFIRM_TIMEOUT = 30 * 1000;
+
 export const LOW_BATTERY_LEVEL = 40;
 
 // Real-time updates: Kwikset's AppSync API (the feed the Kwikset app uses)

@@ -1,5 +1,7 @@
 # Kwikset Halo Revived
 
+[![certified-by-homebridge](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/homebridge/plugins/latest/assets/badges/homebridge-kwikset-halo-revived.json&style=for-the-badge&logo=homebridge&logoColor=white)](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge)
+
 A Homebridge plugin that brings Kwikset Halo locks into HomeKit, with real-time updates.
 Pull requests are welcome!
 
@@ -12,6 +14,9 @@ What's different from the original 0.3.3:
 - Locking or unlocking by hand, by keypad or in the Kwikset app shows up in HomeKit within a second or two, using the same live feed as the Kwikset app. Polling every 30 seconds continues as a fallback.
 - The Home app no longer gets stuck on "Locking…" when a request fails.
 - Network timeouts no longer crash Homebridge, the lock's target state is corrected after a restart, and first sign-in works without a two-factor prompt. These three fixes are by Marc Kagan.
+- The Home app shows "Locked" only after the lock reports that it moved, and "No Response" when Kwikset can't be reached.
+- The plugin keeps trying when there is no internet at startup, and never removes a lock because of an empty answer from Kwikset.
+- Two-factor codes are not written to the log, and the saved login can only be read by Homebridge.
 
 ## Installation
 
@@ -32,7 +37,7 @@ Remove the original plugin, then change `"platform": "homebridge-kwikset-halo"` 
   "platforms": [
     {
       "platform": "KwiksetHaloRevived",
-      "email": "john.doe@fastmail.com",
+      "email": "name@example.com",
       "password": "PASSWORD_HERE",
       "homeName": "Home Sweet Home",
       "mfaPort": 47279
@@ -51,13 +56,13 @@ Remove the original plugin, then change `"platform": "homebridge-kwikset-halo"` 
 
 ### Optional config:
 
-**`mfaPort`**: Don't change this unless there's port overlap on your local network
+**`mfaPort`**: The port of the page for the two-factor code (default `47279`). Only change it if something else uses that port
 
 **`realtimeUpdates`**: Set to `false` to use polling only (default `true`)
 
 ## Multi-factor authentication
 
-If you have multi-factor authentication set up on your Kwikset account, read the plugin logs for a link to the localhost page to enter the code.
+If your Kwikset account uses two-factor codes, Kwikset sends one to your phone when the plugin signs in for the first time. The Homebridge log then shows a link to a page where you enter it. The page is only open while a code is needed.
 
 ## Known caveats
 

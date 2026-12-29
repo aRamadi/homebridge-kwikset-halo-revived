@@ -2,6 +2,7 @@ import { EventEmitter } from 'events';
 import { Logger } from 'homebridge';
 import WebSocket from 'ws';
 import * as constants from './const';
+import { tokenPayload } from './kwikset';
 
 /**
  * A device update pushed by Kwikset's AppSync API (the same real-time feed the
@@ -45,6 +46,8 @@ export class KwiksetSubscription extends EventEmitter {
   private tokenTimer?: NodeJS.Timeout;
   private keepAliveTimeout = constants.REALTIME_DEFAULT_KA_TIMEOUT;
   private subscribed = false;
+  private connectedBefore = false;
+  private warned = false;
 
   constructor(
     private readonly log: Logger,
@@ -152,7 +155,12 @@ export class KwiksetSubscription extends EventEmitter {
         this.subscribed = true;
         this.reconnectDelay = constants.REALTIME_MIN_RECONNECT_DELAY;
         this.scheduleTokenRenewal(idToken);
-        this.log.info('Real-time lock updates connected');
+        // the connection is renewed about once a day, which is only worth a line the first time or after a problem
+        if (!this.connectedBefore || this.warned) {
+          this.log.info('Real-time lock updates connected');
+        }
+        this.connectedBefore = true;
+        this.warned = false;
         this.emit('connected');
         break;
       case 'ka':
@@ -169,10 +177,13 @@ export class KwiksetSubscription extends EventEmitter {
       }
       case 'error':
       case 'connection_error': {
-        const errors = msg.payload?.errors ?? [];
+        const errors = Array.isArray(msg.payload?.errors) ? msg.payload.errors : [];
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const text = errors.map((e: any) => e.errorType || e.message).join(', ') || 'unknown error';
-        this.log.warn(`Real-time updates: ${msg.type} (${text}); will retry`);
+        if (!this.warned) {
+          this.warned = true;
+          this.log.warn(`Real-time updates: ${msg.type} (${text}); will keep trying, and check every 30 seconds until then`);
+        }
         ws.terminate();
         break;
       }
@@ -223,12 +234,8 @@ export class KwiksetSubscription extends EventEmitter {
 
 /** Expiry of a JWT in ms since epoch, or undefined if it cannot be read. */
 const tokenExpiry = (jwt: string): number | undefined => {
-  try {
-    const payload = JSON.parse(Buffer.from(jwt.split('.')[1], 'base64').toString());
-    return typeof payload.exp === 'number' ? payload.exp * 1000 : undefined;
-  } catch {
-    return undefined;
-  }
+  const exp = tokenPayload(jwt)?.exp;
+  return typeof exp === 'number' ? exp * 1000 : undefined;
 };
 
 const clearTimer = (timer?: NodeJS.Timeout) => {
